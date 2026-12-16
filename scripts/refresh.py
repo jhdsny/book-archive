@@ -172,6 +172,9 @@ def matched_docs(title, author):
         cc = " ".join(p.get("creator", []))
         if re.search("[가-힣]", cc) and not same_author(author, cc + " " + cr + " " + t):
             continue
+        # The title names another writer ("페렉 지음") while the creator stays in Latin script.
+        if re.search(r"지음|지은이|著", t) and not same_author(author, t):
+            continue
         hits.append(x["pnx"])
     return hits
 
